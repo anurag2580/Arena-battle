@@ -1,0 +1,305 @@
+:root {
+  --p1-main: #00d2ff;
+  --p1-dark: #0056b3;
+  --p2-main: #ff4757;
+  --p2-dark: #8b0000;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  background-color: #1a1a1a;
+  color: white;
+  margin: 0;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+/* --- LOGIN SCREEN --- */
+#login-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+}
+.login-box {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 40px;
+  border-radius: 20px;
+  border: 4px solid var(--p1-main);
+  text-align: center;
+}
+input {
+  padding: 15px;
+  margin: 10px;
+  border-radius: 5px;
+  border: none;
+  width: 250px;
+}
+.menu-btn {
+  padding: 15px 40px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 50px;
+  margin-top: 20px;
+  border: none;
+}
+.btn-reg {
+  background: #555;
+  color: white;
+}
+.btn-log {
+  background: var(--p1-main);
+  color: #000;
+}
+
+/* --- GAME ARENA --- */
+#game-screen {
+  display: none;
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+.stage {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    #87ceeb 60%,
+    #e0e0e0 60%,
+    #bdc3c7 100%
+  );
+}
+
+/* HUD */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 50px;
+  position: relative;
+  z-index: 10;
+}
+.hp-label {
+  font-family: "Bangers", cursive;
+  font-size: 30px;
+  margin-bottom: 5px;
+  text-shadow: 2px 2px 0 #000;
+}
+.hp-frame {
+  height: 30px;
+  background: #222;
+  border: 4px solid #fff;
+  transform: skewX(-20deg);
+  overflow: hidden;
+}
+.hp-fill {
+  height: 100%;
+  transition: width 0.2s;
+}
+.p1-fill {
+  background: linear-gradient(90deg, #f1c40f, #2ecc71);
+}
+.p2-fill {
+  background: linear-gradient(90deg, #f1c40f, #e74c3c);
+}
+
+/* FIGHTERS LAYER */
+.fighters-layer {
+  position: absolute;
+  bottom: 15%;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+
+.sprite {
+  position: relative;
+  width: 100px;
+  height: 160px;
+  transition: transform 0.1s;
+}
+
+/* P1 GRAPHICS */
+.p1-skin {
+  width: 80px;
+  height: 100%;
+  background: var(--p1-main);
+  margin: 0 auto;
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+}
+.head-p1 {
+  position: absolute;
+  top: -30px;
+  left: 10px;
+  width: 60px;
+  height: 60px;
+  background: #ffccaa;
+  border-radius: 50%;
+  border: 3px solid #000;
+  z-index: 2;
+}
+
+/* P2 GRAPHICS */
+.p2-skin {
+  width: 90px;
+  height: 100%;
+  background: var(--p2-dark);
+  margin: 0 auto;
+  border-radius: 10px;
+  border: 3px solid #000;
+}
+.head-p2 {
+  position: absolute;
+  top: -35px;
+  left: 5px;
+  width: 70px;
+  height: 70px;
+  background: #f1c40f;
+  border-radius: 50%;
+  z-index: 2;
+  border: 3px solid #000;
+}
+
+/* --- VISUAL EFFECTS --- */
+
+/* 1. DEFENSIVE SHIELD */
+/* Note: We use ::after on the sprite container so it wraps the whole player */
+.blocking::after {
+  content: "";
+  position: absolute;
+  top: -50px;
+  left: -50px;
+  width: 200px;
+  height: 250px;
+  background: rgba(255, 215, 0, 0.4); /* Gold transparent */
+  border: 5px solid rgba(255, 255, 0, 0.9);
+  border-radius: 50%;
+  z-index: 5; /* Above character */
+  box-shadow: 0 0 30px yellow, inset 0 0 20px orange;
+  animation: shieldPulse 0.5s infinite alternate;
+}
+@keyframes shieldPulse {
+  from {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* 2. ATTACK BEAMS */
+
+/* Player 1 Beam (Shoots Right) */
+.attacking#p1-sprite::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: 50px; /* Start from center of body */
+  width: 800px;
+  height: 80px; /* Long and thick */
+  background: linear-gradient(90deg, #fff, var(--p1-main), transparent);
+  z-index: 20; /* Very high z-index to cover opponent */
+  box-shadow: 0 0 40px var(--p1-main);
+  animation: beamFire 0.3s forwards;
+  border-radius: 20px;
+}
+
+/* Player 2 Beam (Shoots Left) */
+/* Since P2 is flipped via transform: scaleX(-1), shooting "right" visually goes "left" */
+.attacking#p2-sprite::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: 50px;
+  width: 800px;
+  height: 80px;
+  background: linear-gradient(90deg, #fff, var(--p2-main), transparent);
+  z-index: 20;
+  box-shadow: 0 0 40px var(--p2-main);
+  animation: beamFire 0.3s forwards;
+  border-radius: 20px;
+}
+
+@keyframes beamFire {
+  0% {
+    width: 0;
+    opacity: 1;
+  }
+  80% {
+    width: 900px;
+    opacity: 1;
+  }
+  100% {
+    width: 900px;
+    opacity: 0;
+  }
+}
+
+/* Hit Reaction */
+.hit {
+  animation: shake 0.4s both;
+  filter: brightness(3);
+}
+@keyframes shake {
+  10%,
+  90% {
+    transform: translate3d(-10px, 0, 0);
+  }
+  20%,
+  80% {
+    transform: translate3d(10px, 0, 0);
+  }
+}
+
+/* CONTROLS */
+.controls {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+.ctrl-btn {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 5px solid rgba(255, 255, 255, 0.5);
+  user-select: none;
+}
+.btn-atk {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+.btn-def {
+  background: linear-gradient(135deg, #f1c40f, #f39c12);
+}
+.ctrl-btn:active {
+  transform: scale(0.9);
+  border-color: white;
+}
+
+#log-overlay {
+  position: absolute;
+  top: 40%;
+  width: 100%;
+  text-align: center;
+  font-family: "Bangers", cursive;
+  font-size: 80px;
+  color: yellow;
+  text-shadow: 4px 4px 0 #000;
+  pointer-events: none;
+  z-index: 100;
+}

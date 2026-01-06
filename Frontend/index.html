@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Anime Battle Arena</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto:wght@900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="login-screen">
+      <div class="login-box">
+        <h1
+          style="
+            font-family: 'Bangers';
+            font-size: 50px;
+            color: var(--p1-main);
+            margin: 0;
+          "
+        >
+          FANATIC FIGHT
+        </h1>
+        <input type="text" id="username" placeholder="Username" />
+        <input type="password" id="password" placeholder="Password" />
+        <br />
+        <button class="menu-btn btn-reg" onclick="doRegister()">
+          REGISTER
+        </button>
+        <button class="menu-btn btn-log" onclick="doLogin()">FIGHT</button>
+        <p id="auth-msg" style="color: #ff6b6b; margin-top: 10px"></p>
+      </div>
+    </div>
+
+    <div id="game-screen">
+      <div class="stage"></div>
+      <div id="log-overlay"></div>
+
+      <div class="hud">
+        <div>
+          <div class="hp-label" id="p1-name" style="color: var(--p1-main)">
+            P1
+          </div>
+          <div class="hp-frame" style="width: 200px">
+            <div id="p1-health" class="hp-fill p1-fill"></div>
+          </div>
+        </div>
+        <div style="text-align: right">
+          <div class="hp-label" id="p2-name" style="color: var(--p2-main)">
+            P2
+          </div>
+          <div class="hp-frame" style="width: 200px; transform: skewX(20deg)">
+            <div id="p2-health" class="hp-fill p2-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fighters-layer">
+        <div id="p1-sprite" class="sprite">
+          <div class="head-p1"></div>
+          <div class="p1-skin"></div>
+        </div>
+
+        <div id="p2-sprite" class="sprite" style="transform: scaleX(-1)">
+          <div class="head-p2"></div>
+          <div class="p2-skin"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div id="def-btn" class="ctrl-btn btn-def">🛡️</div>
+        <div id="atk-btn" class="ctrl-btn btn-atk">⚔️</div>
+      </div>
+    </div>
+    <br />
+    <div>
+      <footer>
+        <p>&copy; 2026 Your Company Name. All rights reserved.</p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
